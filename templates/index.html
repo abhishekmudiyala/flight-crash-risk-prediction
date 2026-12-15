@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Crash-Risk Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Flight Crash-Risk Prediction</h1>
+    <p class="note">Demo model trained on synthetic data. Not for operational use.</p>
+    <form id="form">
+      <label>Aircraft age (years)<input name="aircraft_age_years" type="number" step="0.1" min="0" value="12"></label>
+      <label>Pilot flight hours<input name="pilot_flight_hours" type="number" min="0" value="4000"></label>
+      <label>Maintenance overdue (days)<input name="maintenance_overdue_days" type="number" min="0" value="0"></label>
+      <label>Wind speed (kts)<input name="wind_speed_kts" type="number" step="0.1" min="0" value="15"></label>
+      <label>Visibility (km)<input name="visibility_km" type="number" step="0.1" min="0" value="8"></label>
+      <label>Precipitation (mm)<input name="precipitation_mm" type="number" step="0.1" min="0" value="0"></label>
+      <label>Passengers<input name="passengers" type="number" min="0" value="150"></label>
+      {% for field, values in categories.items() %}
+      <label>{{ field.replace('_', ' ')|capitalize }}
+        <select name="{{ field }}">{% for v in values %}<option>{{ v }}</option>{% endfor %}</select>
+      </label>
+      {% endfor %}
+      <button type="submit">Predict risk</button>
+    </form>
+    <section id="result" hidden>
+      <div class="meter"><div id="bar"></div></div>
+      <p><strong id="band"></strong> risk · <span id="prob"></span></p>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
